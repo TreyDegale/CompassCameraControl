@@ -810,6 +810,100 @@ public class CompassCameraControlPluginLogicTest
 		assertEquals(S, yawTarget);
 	}
 
+	// ------------------------------------------ quick clicks while rotating
+
+	/** Camera has turned part of the way towards its target, but not arrived yet. */
+	private void midRotation(int yaw)
+	{
+		currentYaw = yaw;
+	}
+
+	@Test
+	public void quickCycleClicksWhileRotatingKeepAdvancing()
+	{
+		cameraAt(N);
+		compassClick("Cycle Cardinal");
+		assertEquals(S, yawTarget);
+
+		// Clicked again before the camera reaches South
+		midRotation(3000);
+		compassClick("Cycle Cardinal");
+		assertEquals(E, yawTarget);
+
+		midRotation(10000);
+		compassClick("Cycle Cardinal");
+		assertEquals(W, yawTarget);
+
+		midRotation(11000);
+		compassClick("Cycle Cardinal");
+		assertEquals(N, yawTarget);
+	}
+
+	@Test
+	public void quickReverseCycleClicksWhileRotatingKeepAdvancing()
+	{
+		doReturn(ShiftMode.ONSHIFT_REVERSE).when(config).shiftClickMode();
+		holdShift(true);
+		cameraAt(N);
+		compassClick("Reverse Cycle");
+		assertEquals(W, yawTarget);
+
+		midRotation(2000);
+		compassClick("Reverse Cycle");
+		assertEquals(E, yawTarget);
+	}
+
+	@Test
+	public void quickClickAfterOffCardinalSnapContinuesCycle()
+	{
+		cameraAt(5000);
+		compassClick("Cycle Cardinal");
+		assertEquals(W, yawTarget);
+
+		// Still turning towards West
+		midRotation(4500);
+		compassClick("Cycle Cardinal");
+		assertEquals(N, yawTarget);
+	}
+
+	@Test
+	public void quickSnapThenCycleClicksWhileRotatingKeepAdvancing()
+	{
+		cameraAt(9000);
+		compassClick("Snap Then Cycle");
+		assertEquals(S, yawTarget);
+
+		// Snap is still turning to South, quick click cycles on
+		midRotation(8700);
+		compassClick("Snap Then Cycle");
+		assertEquals(E, yawTarget);
+
+		midRotation(9500);
+		compassClick("Snap Then Cycle");
+		assertEquals(W, yawTarget);
+	}
+
+	@Test
+	public void quickCycleKeyPressesWhileRotatingKeepAdvancing()
+	{
+		doReturn(bindKey(KeyEvent.VK_C)).when(config).cycleCardinalKey();
+		cameraAt(N);
+		press(KeyEvent.VK_C);
+		midRotation(3000);
+		press(KeyEvent.VK_C);
+		assertEquals(E, yawTarget);
+	}
+
+	@Test
+	public void cycleUsesYawTargetWrappedIntoCameraRange()
+	{
+		// Defensive: a target reported outside 0-16383 is treated as the same direction
+		currentYaw = S;
+		yawTarget = S + 16384;
+		compassClick("Cycle Cardinal");
+		assertEquals(E, yawTarget);
+	}
+
 	// ---------------------------------------------------------------- lifecycle
 
 	@Test
