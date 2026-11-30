@@ -245,19 +245,20 @@ public class CompassCameraControlPlugin extends Plugin
 	private void cycleYaw(int[] yawOrder, boolean reverse)
 	{
 		int currentYaw = client.getCameraYaw();
-		int nextYaw = reverse ? yawOrder[yawOrder.length - 1] : yawOrder[0];
 		int step = reverse ? -1 : 1;
 
 		for (int i = 0; i < yawOrder.length; i++)
 		{
 			if (yawOrder[i] == currentYaw)
 			{
-				nextYaw = yawOrder[(i + step + yawOrder.length) % yawOrder.length];
-				break;
+				client.setCameraYawTarget(yawOrder[(i + step + yawOrder.length) % yawOrder.length]);
+				return;
 			}
 		}
 
-		client.setCameraYawTarget(nextYaw);
+		// Camera is not on a direction in the cycle order, so snap to the closest one
+		// instead of restarting the cycle; the next cycle continues from there
+		alignYaw(yawOrder);
 	}
 
 	private void alignYaw()

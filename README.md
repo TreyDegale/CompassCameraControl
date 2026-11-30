@@ -11,7 +11,7 @@ You can cycle through cardinal directions, snap to the closest one, or snap to y
 1. If facing North, the camera will rotate to South.
 2. If facing South, it will rotate to East.
 3. If facing East, it will rotate to West.
-4. If facing any other direction, it will rotate North.
+4. If facing any other direction, it will snap to the closest direction in the cycle order, and the next click continues the cycle from there.
 
 The process repeats when clicking the compass orb.
 
@@ -33,7 +33,7 @@ You can configure how the plugin responds to clicks on the compass, separately f
 - **Off**: Always active, ignoring the key.
 - **On Shift / On Ctrl**: Only works when the key is held down.
 - **Off Shift / Off Ctrl**: Works only when the key is not held down.
-- **On Shift Reverse Cycle / On Ctrl Reverse Cycle**: Always active; while the key is held down, `Cycle` and `Snap Then Cycle` run through the cycle order in *reverse*. If the camera is not on an allowed direction, a reverse cycle starts at the last direction in the cycle order. Has no effect in `Snap to Closest` and `Snap to Facing` modes.
+- **On Shift Reverse Cycle / On Ctrl Reverse Cycle**: Always active; while the key is held down, `Cycle` and `Snap Then Cycle` run through the cycle order in *reverse*. If the camera is not on an allowed direction, it snaps to the closest allowed direction instead. Has no effect in `Snap to Closest` and `Snap to Facing` modes.
 
 Both options are checked independently. For example, with **On Shift** and **On Ctrl**, both keys must be held down.
 
